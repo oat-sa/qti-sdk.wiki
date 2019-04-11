@@ -56,3 +56,15 @@ $container = new OrderedContainer(
 ### Record Containers
 
 The `qtism\runtime\common\RecordContainer` implementation is a special type of container containing independent values each identified by its own key. Record containers can contain a set of values having different QTI Base Types.
+
+```php
+use qtism\runtime\common\RecordContainer;
+use qtism\common\enums\BaseType;
+use qtism\common\datatypes\QtiIdentifier;
+use qtism\common\datatypes\QtiInteger;
+
+$record = new RecordContainer([
+    'key1' => new QtiInteger(1), 
+    'key2' => new QtiIdentifier('myidentifier')
+]);
+```
