@@ -4,7 +4,7 @@ The QTI-SDK is providing base components.
 
 ## QTI BaseTypes
 
-All QTI Base Types are available in the QTI-SDK and can be instantiated as PHP objects.
+All QTI Base Types are available in the QTI-SDK and can be instantiated as PHP objects. The classes representing the QTI Base Types are all implementing the common `qtism\common\datatypes\QtiDatatype` interface.
 
 * `identifier`: `qtism\common\datatypes\QtiIdentifier`
 * `boolean`: `qtism\common\datatypes\QtiBoolean`
