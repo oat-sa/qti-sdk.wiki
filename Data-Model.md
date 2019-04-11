@@ -8,6 +8,8 @@ In QTI-SDK, any QTI class instance will be represented as a `qtism\data\QtiCompo
 
 QTI-SDK provides a very convenient mechanism to load QTI contents by using implementations of the  `qtism\data\QtiDocument` class. In this example, we will use an implementation able to read QTI contents from XML, make some modifications, and save the changes.
 
+The example below is loading the XML file [*"Composition of Water"*](http://www.imsglobal.org/question/qtiv2p1/examples/items/choice_multiple.xml) from the IMS consortium.
+
 ```php
 use qtism\data\storage\xml\XmlDocument;
 use qtism\data\storage\StorageException;
@@ -34,6 +36,8 @@ try {
 ## Traversing QTI Content
 
 QTI-SDK also enables you to traverse the loaded QTI contents. In the example below, we traverse the AssessmentItem children elements to find all `QtiComponent` objects representing QTI `simpleChoice` elements from the loaded XML file.
+
+The example below is loading the XML file [*"Composition of Water"*](http://www.imsglobal.org/question/qtiv2p1/examples/items/choice_multiple.xml) from the IMS consortium.
 
 ```php
 use qtism\data\storage\xml\XmlDocument;
