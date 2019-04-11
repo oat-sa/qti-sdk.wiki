@@ -17,15 +17,17 @@ $compactDoc = XmlCompactDocument::createFromXmlAssessmentTestDocument($testDoc);
 $manager = new SessionManager(new FileSystemFileManager());
 $session = $manager->createAssessmentTestSession();
 
-// Perform an attempt on Item 1.
+// Perform an attempt on 1st AssessmentItemSession and move to the next one.
 $session->beginAttempt();
 $session->endAttempt(new State(array(new ResponseVariable('RESPONSE', Cardinality::SINGLE, BaseType::IDENTIFIER, new QtiIdentifier('ChoiceA')))));
 $session->moveNext();
 
+// Perform an attempt on 2nd AssessmentItemSession and move to the next one.
 $session->beginAttempt();
 $session->endAttempt(new State(array(new ResponseVariable('RESPONSE', Cardinality::SINGLE, BaseType::IDENTIFIER, new QtiIdentifier('ChoiceC')))));
 $session->moveNext();
 
+// Perform an attempt on 3rd AssessmentItemSession and finish the AssessmentTestSession.
 $session->beginAttempt();
 $session->endAttempt(new State(array(new ResponseVariable('RESPONSE', Cardinality::SINGLE, BaseType::IDENTIFIER, new QtiIdentifier('ChoiceB')))));
 $session->moveNext();
