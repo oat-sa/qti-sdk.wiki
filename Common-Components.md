@@ -29,6 +29,6 @@ QTI variables can either be single-valued or multi-valued. In this context, the 
 The `qtism\runtime\common\MultipleContainer` implementation does not consider ordering as important. Container `[A, B, C]` is considered being equivalent to `[C, B, A]`.
 
 
-### Multiple Cardinality Containers
+### Ordered Cardinality Containers
 
 The `qtism\runtime\common\OrderedContainer` implementation considers ordering as important. Container `[A, B, C]` is considered not being equivalent to `[C, B, A]`.
