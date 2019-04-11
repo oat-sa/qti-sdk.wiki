@@ -42,6 +42,17 @@ $container = new MultipleContainer(
 
 The `qtism\runtime\common\OrderedContainer` implementation considers ordering as important. Container `[A, B, C]` is considered not being equivalent to `[C, B, A]`. Ordered cardinality containers must contain values of the same QTI Base Type.
 
+```php
+use qtism\runtime\common\OrderedContainer;
+use qtism\common\enums\BaseType;
+use qtism\common\datatypes\QtiIdentifier;
+
+$container = new OrderedContainer(
+    BaseType::IDENTIFIER,
+    [new QtiIdentifier('C'), new QtiIdentifier('B'), new QtiIdentifier('A')] 
+);
+```
+
 ### Record Containers
 
 The `qtism\runtime\common\RecordContainer` implementation is a special type of container containing independent values each identified by its own key. Record containers can contain a set of values having different QTI Base Types.
