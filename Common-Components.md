@@ -1,1 +1,20 @@
-Common Components
+# Common Components
+
+The QTI-SDK is providing base components.
+
+## QTI BaseTypes
+
+All QTI Base Types are available in the QTI-SDK and can be instantiated as PHP objects.
+
+* `identifier`: `qtism\common\datatypes\QtiIdentifier`
+* `boolean`: `qtism\common\datatypes\QtiBoolean`
+* `integer`: `qtism\common\datatypes\QtiInteger`
+* `float`: `qtism\common\datatypes\QtiFloat`
+* `string`: `qtism\common\datatypes\QtiString`
+* `point`: `qtism\common\datatypes\QtiPoint`
+* `pair`: `qtism\common\datatypes\QtiPair`
+* `directedPair`: `qtism\common\datatypes\QtiDirectedPair`
+* `duration`: `qtism\common\datatypes\QtiDuration`
+* `file`: `qtism\common\datatypes\QtiFile`
+* `uri`: `qtism\common\datatypes\QtiUri`
+* `intOrIdentifier`: `qtism\common\datatypes\QtiIntOrIdentifier`
