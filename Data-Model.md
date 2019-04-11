@@ -50,7 +50,7 @@ try {
     $simpleChoices = $rootComponent->('simpleChoice', true);
 
     foreach ($simpleChoices as $simpleChoice) {
-        echo $simpleChoice->getIdentifier() . "\n";
+        echo "<". $qtiClassName . "> with identifier '" . $simpleChoice->getIdentifier() . "'\n";
     }
 } catch (StorageException $e) {
     // An error occured while loading data e.g. parsing issue, invalid XML, ...
@@ -60,10 +60,10 @@ try {
 The script above will output
 
 ```
-H
-He
-C
-O
-N
-Cl
+<simpleChoice> with identifier 'H'
+<simpleChoice> with identifier 'He'
+<simpleChoice> with identifier 'C'
+<simpleChoice> with identifier 'O'
+<simpleChoice> with identifier 'N'
+<simpleChoice> with identifier 'Cl'
 ```
