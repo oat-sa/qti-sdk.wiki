@@ -4,7 +4,7 @@ The QTI-SDK comes with a complete QTI Data Model. Each QTI class has its own rep
 
 In QTI-SDK, any QTI class instance will be represented as a `qtism\data\QtiComponent` object. As an example, a QTI AssessmentItem class instance will be represented as a `qtism\data\AssessmentItem` object.
 
-## Loading QTI Data
+## Loading QTI Content
 
 QTI-SDK provides a very convenient mechanism to load QTI contents by using implementations of the  `qtism\data\QtiDocument` class. In this example, we will use an implementation able to read QTI contents from XML, make some modifications, and save the changes.
 
@@ -27,7 +27,43 @@ try {
     // Persist the changes.
     $qtiDoc->save('/path/to/choice_multiple.xml');
 } catch (StorageException $e) {
+    // An error occured while loading or persisting data e.g. parsing issue, invalid XML, ...
+}
+```
+
+## Traversing QTI Content
+
+```php
+use qtism\data\storage\xml\XmlDocument;
+use qtism\data\storage\StorageException;
+
+$qtiDoc = new XmlDocument();
+
+try {
+    // Load the QTI contents from file system.
+    $qtiDoc->load('/path/to/choice_multiple.xml');
+
+    // $rootComponent is an instance of AssessmentItem
+    $rootComponent = $qtiDoc->getDocumentComponent();
+
+    // Get all the objects representing QTI simpleChoice elements in the AssessmentItem, recursively.
+    $simpleChoices = $rootComponent->('simpleChoice', true);
+
+    foreach ($simpleChoices as $simpleChoice) {
+        echo $simpleChoice->getIdentifier() . "\n";
+    }
+} catch (StorageException $e) {
     // An error occured while loading data e.g. parsing issue, invalid XML, ...
 }
+```
 
+The script above will output
+
+```
+H
+He
+C
+O
+N
+Cl
 ```
