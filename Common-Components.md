@@ -23,12 +23,14 @@ All QTI Base Types are available in the QTI-SDK and can be instantiated as PHP o
 
 QTI variables can either be single-valued or multi-valued. In this context, the QTI-SDK provides a set of containers storing `qtism\common\datatypes\QtiDatatype` objects. The following container implementations are available:
 
-
 ### Multiple Cardinality Containers
 
-The `qtism\runtime\common\MultipleContainer` implementation does not consider ordering as important. Container `[A, B, C]` is considered being equivalent to `[C, B, A]`.
-
+The `qtism\runtime\common\MultipleContainer` implementation does not consider ordering as important. Container `[A, B, C]` is considered being equivalent to `[C, B, A]`. Multiple cardinality containers must contain values of the same QTI Base Type.
 
 ### Ordered Cardinality Containers
 
-The `qtism\runtime\common\OrderedContainer` implementation considers ordering as important. Container `[A, B, C]` is considered not being equivalent to `[C, B, A]`.
+The `qtism\runtime\common\OrderedContainer` implementation considers ordering as important. Container `[A, B, C]` is considered not being equivalent to `[C, B, A]`. Ordered cardinality containers must contain values of the same QTI Base Type.
+
+### Record Containers
+
+The `qtism\runtime\common\RecordContainer` implementation is a special type of container containing independent values each identified by its own key. Record containers can contain a set of values having different QTI Base Types.
