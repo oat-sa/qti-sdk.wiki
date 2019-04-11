@@ -27,6 +27,17 @@ QTI variables can either be single-valued or multi-valued. In this context, the 
 
 The `qtism\runtime\common\MultipleContainer` implementation does not consider ordering as important. Container `[A, B, C]` is considered being equivalent to `[C, B, A]`. Multiple cardinality containers must contain values of the same QTI Base Type.
 
+```php
+use qtism\runtime\common\MultipleContainer;
+use qtism\common\enums\BaseType;
+use qtism\common\datatypes\QtiIdentifier;
+
+$container = new MultipleContainer(
+    BaseType::IDENTIFIER,
+    [new QtiIdentifier('A'), new QtiIdentifier('B'), new QtiIdentifier('C')] 
+);
+```
+
 ### Ordered Cardinality Containers
 
 The `qtism\runtime\common\OrderedContainer` implementation considers ordering as important. Container `[A, B, C]` is considered not being equivalent to `[C, B, A]`. Ordered cardinality containers must contain values of the same QTI Base Type.
