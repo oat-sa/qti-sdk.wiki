@@ -33,6 +33,8 @@ try {
 
 ## Traversing QTI Content
 
+QTI-SDK also enables you to traverse the loaded QTI contents. In the example below, we traverse the AssessmentItem children elements to find all `QtiComponent` objects representing QTI `simpleChoice` elements from the loaded XML file.
+
 ```php
 use qtism\data\storage\xml\XmlDocument;
 use qtism\data\storage\StorageException;
@@ -47,7 +49,7 @@ try {
     $rootComponent = $qtiDoc->getDocumentComponent();
 
     // Get all the objects representing QTI simpleChoice elements in the AssessmentItem, recursively.
-    $simpleChoices = $rootComponent->('simpleChoice', true);
+    $simpleChoices = $rootComponent->getComponentsByClassName('simpleChoice', true);
 
     foreach ($simpleChoices as $simpleChoice) {
         echo "<". $qtiClassName . "> with identifier '" . $simpleChoice->getIdentifier() . "'\n";
