@@ -30,8 +30,7 @@ try {
     // An error occured while loading or persisting data e.g. parsing issue, invalid XML, ...
 }
 ```
-
-## Traversing QTI Content
+##Traversing QTI Content
 
 ```php
 use qtism\data\storage\xml\XmlDocument;
