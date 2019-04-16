@@ -99,9 +99,12 @@ use qtism\runtime\tests\AssessmentTestSessionException;
 // ...
 
 try {
+
     $testSession->beginAttempt();
     $testSession->endAttempt(new State([new ResponseVariable('RESPONSE', Cardinality::SINGLE, BaseType::IDENTIFIER, new QtiIdentifier('ChoiceA')))]);
+
 } catch (AssessmentTestSessionException $e) {
+
     $code = $e->getCode();
     if ($code === AssessmentTestSessionException::ASSESSMENT_ITEM_ATTEMPTS_OVERFLOW) {
         // Amount of allowed attempts exceeded...
