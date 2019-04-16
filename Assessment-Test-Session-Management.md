@@ -19,6 +19,7 @@ use qtism\common\datatypes\QtiIdentifier;
 use qtism\common\enums\BaseType;
 use qtism\common\enums\Cardinality;
 use qtism\runtime\common\ResponseVariable;
+use qtism\runtime\common\State;
 
 // Load a test composed of 3 items within a single section, in a single test part with linear navigation mode.
 $testDoc = new XmlDocument();
@@ -99,6 +100,7 @@ use qtism\common\datatypes\QtiIdentifier;
 use qtism\common\enums\BaseType;
 use qtism\common\enums\Cardinality;
 use qtism\runtime\common\ResponseVariable;
+use qtism\runtime\common\State;
 // ...
 
 try {
