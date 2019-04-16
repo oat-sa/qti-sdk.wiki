@@ -92,3 +92,21 @@ Depending on the value returned by the `qtism\runtime\tests\AssessmentTestSessio
 * `qtism\runtime\tests\AssessmentTestSessionException::ASSESSMENT_ITEM_INVALID_RESPONSE`: This exception code is used when the base type or cardinality of the response provided while ending an attempt is not expected.
 
 * `qtism\runtime\tests\AssessmentTestSessionException::ASSESSMENT_ITEM_SKIPPING_FORBIDDEN`: This exception code is used as soon as the method `qtism\runtime\tests\AssessmentTestSessionException::skip()` method is called but skipping is not allowed.
+
+```php
+use qtism\runtime\tests\AssessmentTestSessionException
+// ...
+try {
+    $testSession->beginAttempt();
+    $testSession->endAttempt(new State([new ResponseVariable('RESPONSE', Cardinality::SINGLE, BaseType::IDENTIFIER, new QtiIdentifier('ChoiceA')))]);
+} catch (AssessmentTestSessionException $e) {
+    $code = $e->getCode();
+    if ($code === AssessmentTestSessionException::ASSESSMENT_ITEM_ATTEMPTS_OVERFLOW) {
+        // Amount of allowed attempts exceeded...
+    } elseif ($code === AssessmentTestSessionException::RESPONSE_PROCESSING_ERROR) {
+        // Response processing error...
+    } else {
+        // ...
+    }
+}
+```
