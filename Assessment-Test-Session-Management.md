@@ -1,5 +1,13 @@
 # Assessment Test Session Management
 
+The QTI-SDK enables to run a QTI test by providing an API enabling to track the following candidate actions:
+
+* Item response submission
+* Move back and forward across the test. Backward moves will be allowed only in case of the current QTI navigation mode is non linear
+* Jump from items to items, in case of the current QTI navigation mode is non linear
+
+All the interactions of the candidate with the test can be registered using `qtism\runtime\tests\AssessmentTestSession` objects. 
+
 ```php
 use qtism\runtime\tests\SessionManager;
 use qtism\data\storage\xml\XmlCompactDocument;
