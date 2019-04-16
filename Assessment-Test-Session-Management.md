@@ -2,7 +2,7 @@
 
 The QTI-SDK enables to run a QTI test by providing an API enabling to track the following candidate actions:
 
-* Item response submission
+* Begin and end attempts on item. Ending an attempt lead to item responses to be submitted, and response/outcome processing to be triggered if required
 * Move back and forward across the test. Backward moves will be allowed only in case of the current QTI navigation mode is non linear
 * Jump from items to items, in case of the current QTI navigation mode is non linear
 
@@ -20,12 +20,16 @@ use qtism\common\enums\BaseType;
 use qtism\common\enums\Cardinality;
 use qtism\runtime\common\ResponseVariable;
 
+// Load a test composed of 3 items within a single section, in a single test part with linear navigation mode.
 $testDoc = new XmlDocument();
 $testDoc->load('test.xml');
 $compactDoc = XmlCompactDocument::createFromXmlAssessmentTestDocument($testDoc);
 
 $manager = new SessionManager(new FileSystemFileManager());
 $session = $manager->createAssessmentTestSession($compactDoc->getDocumentComponent());
+
+// Begin test session.
+$session->beginTestSession();
 
 // Perform an attempt on 1st AssessmentItemSession and move to the next one.
 $session->beginAttempt();
@@ -41,4 +45,6 @@ $session->moveNext();
 $session->beginAttempt();
 $session->endAttempt(new State([new ResponseVariable('RESPONSE', Cardinality::SINGLE, BaseType::IDENTIFIER, new QtiIdentifier('ChoiceB')))]);
 $session->moveNext();
+
+// As there is no more items to interact with, the test session automatically closes.
 ```
