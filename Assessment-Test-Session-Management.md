@@ -95,7 +95,10 @@ Depending on the value returned by the `qtism\runtime\tests\AssessmentTestSessio
 
 ```php
 use qtism\runtime\tests\AssessmentTestSessionException;
-
+use qtism\common\datatypes\QtiIdentifier;
+use qtism\common\enums\BaseType;
+use qtism\common\enums\Cardinality;
+use qtism\runtime\common\ResponseVariable;
 // ...
 
 try {
