@@ -23,6 +23,16 @@ use qtism\runtime\common\ResponseVariable;
 // Load a test composed of 3 items within a single section, in a single test part with linear navigation mode.
 $testDoc = new XmlDocument();
 $testDoc->load('test.xml');
+
+/*
+ * Compile the test definition into a single compact object. 
+ *
+ * All the information required to run a test session (outcome/response processing rules,
+ * selection and ordering rules, branching and precondition rules, will be collected from 
+ * the test and its related items.
+ *
+ * The resulting qtism\data\storage\xml\XmlCompactDocument can be persisted for later usage. 
+ */
 $compactDoc = XmlCompactDocument::createFromXmlAssessmentTestDocument($testDoc);
 
 $manager = new SessionManager(new FileSystemFileManager());
