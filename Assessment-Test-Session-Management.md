@@ -72,3 +72,5 @@ Depending on the value returned by the `qtism\runtime\tests\AssessmentTestSessio
 * `qtism\runtime\tests\AssessmentTestSessionException::STATE_VIOLATION`: A method is called at an invalid moment regarding the current state of the test session, or the state of an item currently visited. For instance, the method `qtism\runtime\tests\AssessmentTestSession::beginAttempt()` method is called before the assessment test has properly begun using `qtism\runtime\tests\AssessmentTestSession::beginTestSession()`.
 
 * `qtism\runtime\tests\AssessmentTestSessionException::NAVIGATION_MODE_VIOLATION`: The navigation mode is not respected. For instance, this exception will be thrown in case of the current test part is in non linear mode, but the  `qtism\runtime\tests\AssessmentTestSessionException::moveBackward()` or `qtism\runtime\tests\AssessmentTestSessionException::jumpTo()` method is called.
+
+* `qtism\runtime\tests\AssessmentTestSessionException::OUTCOME_PROCESSING_ERROR`: An error occurs while performing outcome processing e.g. An operator is given invalid data.
