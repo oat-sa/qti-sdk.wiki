@@ -32,16 +32,19 @@ $session = $manager->createAssessmentTestSession($compactDoc->getDocumentCompone
 $session->beginTestSession();
 
 // Perform an attempt on 1st AssessmentItemSession and move to the next one.
+// Candidate response is 'ChoiceA'.
 $session->beginAttempt();
 $session->endAttempt(new State([new ResponseVariable('RESPONSE', Cardinality::SINGLE, BaseType::IDENTIFIER, new QtiIdentifier('ChoiceA')))]);
 $session->moveNext();
 
 // Perform an attempt on 2nd AssessmentItemSession and move to the next one.
+// Candidate response is 'ChoiceC'.
 $session->beginAttempt();
 $session->endAttempt(new State([new ResponseVariable('RESPONSE', Cardinality::SINGLE, BaseType::IDENTIFIER, new QtiIdentifier('ChoiceC')))]);
 $session->moveNext();
 
 // Perform an attempt on 3rd AssessmentItemSession and finish the AssessmentTestSession.
+// Candidate response is 'ChoiceC'.
 $session->beginAttempt();
 $session->endAttempt(new State([new ResponseVariable('RESPONSE', Cardinality::SINGLE, BaseType::IDENTIFIER, new QtiIdentifier('ChoiceB')))]);
 $session->moveNext();
