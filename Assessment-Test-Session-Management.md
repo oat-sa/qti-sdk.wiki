@@ -8,6 +8,8 @@ The QTI-SDK enables to run a QTI test by providing an API enabling to track the 
 
 All the interactions of the candidate with the test can be registered using `qtism\runtime\tests\AssessmentTestSession` objects. 
 
+## Basic Assessment Test Session Instantiation
+
 ```php
 use qtism\runtime\tests\SessionManager;
 use qtism\data\storage\xml\XmlCompactDocument;
@@ -23,7 +25,7 @@ $testDoc->load('test.xml');
 $compactDoc = XmlCompactDocument::createFromXmlAssessmentTestDocument($testDoc);
 
 $manager = new SessionManager(new FileSystemFileManager());
-$session = $manager->createAssessmentTestSession();
+$session = $manager->createAssessmentTestSession($compactDoc->getDocumentComponent());
 
 // Perform an attempt on 1st AssessmentItemSession and move to the next one.
 $session->beginAttempt();
