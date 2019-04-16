@@ -94,8 +94,10 @@ Depending on the value returned by the `qtism\runtime\tests\AssessmentTestSessio
 * `qtism\runtime\tests\AssessmentTestSessionException::ASSESSMENT_ITEM_SKIPPING_FORBIDDEN`: This exception code is used as soon as the method `qtism\runtime\tests\AssessmentTestSessionException::skip()` method is called but skipping is not allowed.
 
 ```php
-use qtism\runtime\tests\AssessmentTestSessionException
+use qtism\runtime\tests\AssessmentTestSessionException;
+
 // ...
+
 try {
     $testSession->beginAttempt();
     $testSession->endAttempt(new State([new ResponseVariable('RESPONSE', Cardinality::SINGLE, BaseType::IDENTIFIER, new QtiIdentifier('ChoiceA')))]);
