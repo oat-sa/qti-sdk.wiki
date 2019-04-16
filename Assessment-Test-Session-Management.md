@@ -86,3 +86,9 @@ Depending on the value returned by the `qtism\runtime\tests\AssessmentTestSessio
 * `qtism\runtime\tests\AssessmentTestSessionException::ASSESSMENT_SECTION_DURATION_OVERFLOW`: Call to any method changing the state of the test session while the maximum time to be spent on an assessment section is exceeded.
 
 * `qtism\runtime\tests\AssessmentTestSessionException::ASSESSMENT_ITEM_DURATION_OVERFLOW`: Call to any method changing the state of the test session while the maximum time to be spent on an assessment item is exceeded.
+
+* `qtism\runtime\tests\AssessmentTestSessionException::ASSESSMENT_ITEM_ATTEMPTS_OVERFLOW`: This exception code is used when the amount of allowed attempts on an assessment item session is exceeded.
+
+* `qtism\runtime\tests\AssessmentTestSessionException::ASSESSMENT_ITEM_INVALID_RESPONSE`: This exception code is used when the base type or cardinality of the response provided while ending an attempt is not expected.
+
+* `qtism\runtime\tests\AssessmentTestSessionException::ASSESSMENT_ITEM_SKIPPING_FORBIDDEN`: This exception code is used as soon as the method `qtism\runtime\tests\AssessmentTestSessionException::skip()` method is called but skipping is not allowed.
