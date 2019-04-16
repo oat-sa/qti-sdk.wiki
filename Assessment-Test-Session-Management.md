@@ -49,5 +49,5 @@ $session->beginAttempt();
 $session->endAttempt(new State([new ResponseVariable('RESPONSE', Cardinality::SINGLE, BaseType::IDENTIFIER, new QtiIdentifier('ChoiceB')))]);
 $session->moveNext();
 
-// As there is no more items to interact with, the test session automatically closes.
+// The last call to the moveNext() method causes the test session to automatically close, as there are no more items to be visited by the candidate.
 ```
