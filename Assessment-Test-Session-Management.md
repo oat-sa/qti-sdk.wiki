@@ -61,6 +61,7 @@ $session->moveNext();
 
 // The last call to the moveNext() method causes the test session to automatically close, as there are no more items to be visited by the candidate.
 ```
+
 ## Dealing with Exceptions
 
 The business rules described in the QTI specification family are numerous, and it can lead the Assessment Test Session to be in an inconsistent state, depending on the flow of actions taken by the candidate and the complexity of the QTI Assessment Test being run. While interacting with a `qtism\runtime\tests\AssessmentTestSession` object, `qtism\runtime\tests\AssessmentTestSessionException` exceptions might be thrown. It is the responsibility of the client code to deal with these exceptions accordingly.
