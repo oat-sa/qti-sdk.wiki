@@ -74,3 +74,15 @@ Depending on the value returned by the `qtism\runtime\tests\AssessmentTestSessio
 * `qtism\runtime\tests\AssessmentTestSessionException::NAVIGATION_MODE_VIOLATION`: The navigation mode is not respected. For instance, this exception will be thrown in case of the current test part is in non linear mode, but the  `qtism\runtime\tests\AssessmentTestSessionException::moveBackward()` or `qtism\runtime\tests\AssessmentTestSessionException::jumpTo()` method is called.
 
 * `qtism\runtime\tests\AssessmentTestSessionException::OUTCOME_PROCESSING_ERROR`: An error occurs while performing outcome processing e.g. An operator is given invalid data.
+
+* `qtism\runtime\tests\AssessmentTestSessionException::RESPONSE_PROCESSING_ERROR`: An error occurs while performing response processing e.g. An operator is given invalid data.
+
+* `qtism\runtime\tests\AssessmentTestSessionException::RESULT_SUBMISSION_ERROR`: A problem occurred while submitting item or test results.
+
+* `qtism\runtime\tests\AssessmentTestSessionException::FORBIDDEN_JUMP`: Call to the `qtism\runtime\tests\AssessmentTestSessionException::jumpTo()` method at an inappropriate position in the test flow.
+
+* `qtism\runtime\tests\AssessmentTestSessionException::TEST_PART_DURATION_OVERFLOW`: Call to any method changing the state of the test session while the maximum time to be spent on a test part is exceeded.
+
+* `qtism\runtime\tests\AssessmentTestSessionException::ASSESSMENT_SECTION_DURATION_OVERFLOW`: Call to any method changing the state of the test session while the maximum time to be spent on an assessment section is exceeded.
+
+* `qtism\runtime\tests\AssessmentTestSessionException::ASSESSMENT_ITEM_DURATION_OVERFLOW`: Call to any method changing the state of the test session while the maximum time to be spent on an assessment item is exceeded.
