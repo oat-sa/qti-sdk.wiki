@@ -61,3 +61,13 @@ $session->moveNext();
 
 // The last call to the moveNext() method causes the test session to automatically close, as there are no more items to be visited by the candidate.
 ```
+
+## Dealing with Exceptions
+
+The business rules described in the QTI specification family are numerous, and it can lead the Assessment Test Session to be in an inconsistent state, depending on the flow of actions taken by the candidate and the complexity of the QTI Assessment Test being run. While interacting with a `qtism\runtime\tests\AssessmentTestSession` object, `qtism\runtime\tests\AssessmentTestSessionException` exceptions might be thrown. It is the responsibility of the client code to deal with these exceptions accordingly.
+
+Depending on the value returned by the `qtism\runtime\tests\AssessmentTestSessionException::getCode()` method, the client code is able to determine what is the exact meaning of the exception.
+
+* `qtism\runtime\tests\AssessmentTestSessionException::STATE_VIOLATION`: A method is called at an invalid moment regarding the current state of the test session, or the state of an item currently visited. For instance, the method `qtism\runtime\tests\AssessmentTestSession::beginAttempt()` method is called before the assessment test has properly begun using `qtism\runtime\tests\AssessmentTestSession::beginTestSession()`.
+
+* `qtism\runtime\tests\AssessmentTestSessionException::NAVIGATION_MODE_VIOLATION`: The navigation mode is not respected. For instance, this exception will be thrown in case of the current test part is in non linear mode, but the  `qtism\runtime\tests\AssessmentTestSessionException::moveBackward()` or `qtism\runtime\tests\AssessmentTestSessionException::jumpTo()` method is called.
