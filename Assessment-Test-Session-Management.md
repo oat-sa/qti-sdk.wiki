@@ -44,7 +44,7 @@ $session->endAttempt(new State([new ResponseVariable('RESPONSE', Cardinality::SI
 $session->moveNext();
 
 // Perform an attempt on 3rd AssessmentItemSession and finish the AssessmentTestSession.
-// Candidate response is 'ChoiceC'.
+// Candidate response is 'ChoiceB'.
 $session->beginAttempt();
 $session->endAttempt(new State([new ResponseVariable('RESPONSE', Cardinality::SINGLE, BaseType::IDENTIFIER, new QtiIdentifier('ChoiceB')))]);
 $session->moveNext();
