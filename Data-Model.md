@@ -49,7 +49,8 @@ try {
     // Load the QTI contents from file system.
     $qtiDoc->load('/path/to/choice_multiple.xml');
 
-    // $rootComponent is an instance of AssessmentItem
+    // $rootComponent is an instance of AssessmentItem.
+    // It corresponds to the root element of the loaded QTI document.
     $rootComponent = $qtiDoc->getDocumentComponent();
 
     // Get all the objects representing QTI simpleChoice elements in the AssessmentItem, recursively.
