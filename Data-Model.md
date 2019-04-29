@@ -4,9 +4,9 @@ The QTI-SDK comes with a complete QTI Data Model. Each QTI class has its own rep
 
 In QTI-SDK, any QTI class instance will be represented as a `qtism\data\QtiComponent` object. As an example, a QTI AssessmentItem class instance will be represented as a `qtism\data\AssessmentItem` object.
 
-## Loading QTI Content
+## Loading and Saving QTI Content
 
-QTI-SDK provides a very convenient mechanism to load QTI contents by using implementations of the  `qtism\data\QtiDocument` class. In this example, we will use an implementation able to read QTI contents from XML, make some modifications, and save the changes.
+QTI-SDK provides a very convenient mechanism to load QTI contents by using implementations of the `qtism\data\QtiDocument` class. In this example, we will use an implementation able to read QTI contents from XML, make some modifications, and save the changes.
 
 The example below is loading the XML file [*"Composition of Water"*](http://www.imsglobal.org/question/qtiv2p1/examples/items/choice_multiple.xml) from the IMS consortium.
 
@@ -14,6 +14,7 @@ The example below is loading the XML file [*"Composition of Water"*](http://www.
 use qtism\data\storage\xml\XmlDocument;
 use qtism\data\storage\StorageException;
 
+// The XmlDocument class can load any kind of QTI 2.0, 2.1 and 2.2 contents.
 $qtiDoc = new XmlDocument();
 
 try {
