@@ -69,6 +69,12 @@ $session->moveNext();
 Assessment Test Sessions state can be persisted in order to be retrieved later on. Implementations of the abstract class `qtism\runtime\storage\binary\AbstractQtiBinaryStorage` enables you to deal with the multiple aspects of persistence like instantiating a test session, persisting and retrieving it. The QTI-SDK provides a `LocalQtiBinaryStorage` local storage implementation for testing purposes. Users of the SDK can produce their own implementation in order to meet their requirements.
 
 ```php
+use qtism\runtime\tests\SessionManager;
+use qtism\data\storage\xml\XmlCompactDocument;
+use qtism\data\storage\xml\XmlDocument;
+use qtism\common\datatypes\files\FileSystemFileManager;
+use qtism\runtime\storage\binary\LocalQtiBinaryStorage;
+
 $testDoc = new XmlDocument();
 $testDoc->load('test.xml');
 $compactDoc = XmlCompactDocument::createFromXmlAssessmentTestDocument($testDoc);
