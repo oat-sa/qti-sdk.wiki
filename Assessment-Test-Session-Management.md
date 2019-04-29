@@ -64,7 +64,7 @@ $session->moveNext();
 // The last call to the moveNext() method causes the test session to automatically close, as there are no more items to be visited by the candidate.
 ```
 
-## Persisting Assessment Test Sessions
+##Persisting Assessment Test Sessions
 
 Assessment Test Sessions state can be persisted in order to be retrieved later on. Implementations of the abstract class `qtism\runtime\storage\binary\AbstractQtiBinaryStorage` enables you to deal with the multiple aspects of persistence like instantiating a test session, persisting and retrieving it. The QTI-SDK provides a `LocalQtiBinaryStorage` local storage implementation for testing purposes. Users of the SDK can produce their own implementation in order to meet their requirements.
 
