@@ -63,6 +63,40 @@ $session->moveNext();
 // The last call to the moveNext() method causes the test session to automatically close, as there are no more items to be visited by the candidate.
 ```
 
+## Persisting Assessment Test Sessions
+
+Assessment Test Sessions state can be persisted in order to be retrieved later on. Implementations of the abstract class `qtism\runtime\storage\binary\AbstractQtiBinaryStorage` enables you to deal with the multiple aspects of persistence like instantiating a test session, persisting and retrieving it. The QTI-SDK provides a `LocalQtiBinaryStorage` local storage implementation for testing purposes. Users of the SDK can produce their own implementation in order to meet their requirements.
+
+```php
+$testDoc = new XmlDocument();
+$testDoc->load('test.xml');
+$compactDoc = XmlCompactDocument::createFromXmlAssessmentTestDocument($testDoc);
+$sessionManager = new SessionManager(new FileSystemFileManager());
+
+// The storage deals with a SessionManager object, and a given test definition.
+$storage = new LocalQtiBinaryStorage($sessionManager, $test);
+
+// Call the instantiate method to create new assessment test session.
+$testSession = $storage->instantiate();
+
+// The session ID will be useful to retrieve a persisted session.
+$sessionId = $session->getSessionId();
+$testSession->beginTestSession();
+
+// ...
+
+// Persist the test session after candidate interaction.
+$storage->persist($session);
+
+// You can retrieve the test session at anytime as soon as it has been persisted
+// for the first time, using the provided session ID.
+$testSession = $storage->retrieve($sessionId);
+
+// ...
+
+// And can be removed from persistence if required.
+$testSession->delete($testSession);
+```
 
 ## Dealing with Exceptions
 
