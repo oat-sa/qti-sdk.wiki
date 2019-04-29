@@ -6,6 +6,7 @@ The QTI-SDK enables to run a QTI test by providing an API enabling to track the 
 * Move back and forward across the test. Backward moves will be allowed only in case of the current QTI navigation mode is non linear
 * Jump from items to items, in case of the current QTI navigation mode is non linear
 
+
 ## Basic Assessment Test Session Instantiation
 
 All the interactions of the candidate with the test can be registered using `qtism\runtime\tests\AssessmentTestSession` objects. Such objects are instantiated via a `qtism\runtime\tests\SessionManager` object, taking care of dealing with all the QTI aspects to be taken into account to deliver an Assessment Test Session e.g. Item selection and ordering, Branch Rules, Preconditions, ...
