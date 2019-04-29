@@ -5,7 +5,7 @@ It provides all the necessary mechanisms for the backend-side of a PHP applicati
 * Targets QTI 2.0, 2.1 and 2.2
 * Complete QTI Information Model support. Assessment contents can be loaded, modified and saved in an easy way
 * QTI Rule Engine to drive pre-conditions and branch rules, response/outcome/template processing
-* Custom Operator Hooks through PSR-0/PSR-4
+* Custom Operator Hooks to extend QTI capabilities
 * [Wilbert Kraan's](http://blogs.cetis.ac.uk/wilbert/2013/11/06/using-standards-to-make-assessment-in-e-textbooks-scalable-engaging-but-robust) / [Steve Lay's](http://swl10.blogspot.co.uk/2013/09/transforming-qti-v2-into-xhtml-5.html) Goldilocks Rendering to transfer contents in a client-side friendly format
 * CSS Parser for direct QTI Information Model mapping at rendering time
 * Item and Test Sessions (with lightning fast binary persistence)
