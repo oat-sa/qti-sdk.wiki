@@ -32,7 +32,7 @@ The example above will output the following markup ...
 </div>
 ```
 
-Representing the following QTI XML content. You will notice that elements that are not purely content related were not rendered to not pollute the rendering data with unnecessary information.
+As a reference, please find below the original QTI XML content. You will notice that elements that are not purely content related were not rendered to not pollute the rendering data with unnecessary information.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
