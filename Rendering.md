@@ -1,1 +1,1 @@
-Rendering
+The QTI-SDK is delivered with a rendering engine aiming at compiling assessment contents in a suitable shape for the client-side.
