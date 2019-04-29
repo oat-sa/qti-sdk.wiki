@@ -12,7 +12,7 @@ $rendered = $renderer->render($itemDoc->getDocumentComponent());
 echo $rendered->saveXML();
 ```
 
-The example above will output the following markup ...
+The example above will output the following markup ... Additionally, QTI attributes that do not disclose any sensitive information regarding the assessment are transformed into `data-*` attributes that can be useful for the client-side.
 
 ```html
 <div data-identifier="choiceMultiple" data-title="Composition of Water" data-adaptive="false" data-time-dependent="false" class="qti-assessmentItem">
