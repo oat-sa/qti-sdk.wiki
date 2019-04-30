@@ -1,7 +1,6 @@
 The QTI-SDK is delivered with a rendering engine aiming at compiling assessment contents in a suitable shape for the client-side. The way the rendering engine operates is very simple. It is given a `QtiComponent` object that will be rendered as HTML markup. It will be traversed recursively and every nested `QtiComponent` object will be rendered in its most appropriated HTML element equivalent, with the `class` attribute value set as `qti-[qtiClassName]` where `qtiClassName` is the related QTI class attribute of the `QtiComponent` object, prefixed with `qti-`. Every QTI component is then delivered with appropriate semantics that the client-side can deal with to understand the provided content.
 
-The item
-in use in this example is the [*"Composition of Water"*](http://www.imsglobal.org/question/qtiv2p1/examples/items/choice_multiple.xml) item, from the [QTI 2.1 Implementation Guide](http://www.imsglobal.org/question/qtiv2p1/imsqti_implv2p1.html).
+The item in use in this example is the [*"Composition of Water"*](http://www.imsglobal.org/question/qtiv2p1/examples/items/choice_multiple.xml) item, from the [QTI 2.1 Implementation Guide](http://www.imsglobal.org/question/qtiv2p1/imsqti_implv2p1.html).
 
 ```php
 use qtism\runtime\rendering\markup\goldilocks\GoldilocksRenderingEngine;
