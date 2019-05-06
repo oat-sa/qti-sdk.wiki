@@ -71,6 +71,8 @@ $record = new RecordContainer([
 
 ### Comparing Containers
 
+Containers are implementing the `qtism\common\Comparable`
+
 ```php
 use qtism\runtime\common\MultipleContainer;
 use qtism\common\enums\BaseType;
