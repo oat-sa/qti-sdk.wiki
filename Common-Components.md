@@ -69,7 +69,7 @@ $record = new RecordContainer([
 ]);
 ```
 
-### Comparing Containers
+###Comparing Containers
 
 Containers are implementing the `qtism\common\Comparable`
 
