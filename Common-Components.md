@@ -68,3 +68,31 @@ $record = new RecordContainer([
     'key2' => new QtiIdentifier('myidentifier')
 ]);
 ```
+
+### Comparing Containers
+
+```php
+use qtism\runtime\common\MultipleContainer;
+use qtism\common\enums\BaseType;
+use qtism\common\datatypes\QtiInteger
+
+// As the order does not matter in Multiple cardinality  containers, the comparison will return true.
+$c1 = new MultipleContainer(BaseType::INTEGER, [new QtiInteger(5), new QtiInteger(4)]);
+$c2 = new MultipleContainer(BaseType::INTEGER, [new QtiInteger(4), new QtiInteger(5)]);
+
+// Returns true.
+$c1->equals($c2);
+```
+
+```php
+use qtism\runtime\common\OrderedContainer;
+use qtism\common\enums\BaseType;
+use qtism\common\datatypes\QtiInteger
+
+// As the order matters in Orderded cardinality containers, the comparison will return false.
+$c1 = new OrderedContainer(BaseType::INTEGER, [new QtiInteger(5), new QtiInteger(4)]);
+$c2 = new OrderedContainer(BaseType::INTEGER, [new QtiInteger(4), new QtiInteger(5)]);
+
+// Returns false.
+$c1->equals($c2);
+```
