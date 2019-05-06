@@ -69,9 +69,11 @@ $record = new RecordContainer([
 ]);
 ```
 
-###Comparing Containers
+### Comparing Containers
 
-Containers are implementing the `qtism\common\Comparable`
+Containers are implementing the `qtism\common\Comparable`. This means that they can be compared easily using the `Comparable::equals()` method.
+
+The first example below demonstrates the comparison of two `MultipleContainer` objects.
 
 ```php
 use qtism\runtime\common\MultipleContainer;
@@ -85,6 +87,8 @@ $c2 = new MultipleContainer(BaseType::INTEGER, [new QtiInteger(4), new QtiIntege
 // Returns true.
 $c1->equals($c2);
 ```
+
+This second example demonstrates the comparison of two `OrderedContainer` objects.
 
 ```php
 use qtism\runtime\common\OrderedContainer;
