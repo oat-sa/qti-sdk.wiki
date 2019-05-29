@@ -81,7 +81,7 @@ $compactDoc = XmlCompactDocument::createFromXmlAssessmentTestDocument($testDoc);
 $sessionManager = new SessionManager(new FileSystemFileManager());
 
 // The storage deals with a SessionManager object, and a given test definition.
-$storage = new LocalQtiBinaryStorage($sessionManager, $test);
+$storage = new LocalQtiBinaryStorage($sessionManager, $compactDoc->getDocumentComponent());
 
 // Call the instantiate method to create new assessment test session.
 $testSession = $storage->instantiate();
